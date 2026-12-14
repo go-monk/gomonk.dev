@@ -169,6 +169,52 @@ article > section > p:first-child::first-letter {
   color: var(--accent);
 }
 
+/* epigraph: a page-opening quote, tagged {.epigraph} in Markdown; plain
+   blockquotes in posts keep the ordinary look */
+.prose blockquote.epigraph {
+  position: relative;
+  max-width: 30em;
+  margin: 0 0 3rem auto !important;
+  padding: 0 0 0 1.6em !important;
+  border: none !important;
+  font-style: italic;
+  font-weight: 400 !important;
+  /* fixed size: pages using the bare/search layouts sit inside <article>,
+     which the theme sets to text-lg, while the home page does not */
+  font-size: 1.0625rem !important;
+  line-height: 1.6 !important;
+  opacity: 0.9;
+}
+
+/* one large hanging quote mark in the accent colour, echoing the drop cap */
+.prose blockquote.epigraph::before {
+  content: '\201C';
+  font-style: normal;
+  position: absolute;
+  top: -0.15em;
+  left: -0.05em;
+  font-size: 3.2em;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.prose blockquote.epigraph p {
+  margin: 0 !important;
+}
+
+/* attribution: right-aligned small caps, upright */
+.prose blockquote.epigraph p:last-child {
+  margin-top: 0.6em !important;
+  text-align: right;
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.prose blockquote.epigraph p:last-child em {
+  font-style: normal;
+}
+
 /* fleuron instead of a plain rule */
 .prose hr {
   overflow: visible;

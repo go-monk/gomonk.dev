@@ -12,7 +12,11 @@
 {{- end -}}
 
 <!-- Articles -->
-{{- $paginator := .Paginate $pages -}} {{- range $index, $page :=
+{{- $paginator := .Paginate $pages -}}
+
+<!-- epigraph from content/_index.md, first page only -->
+{{- if and .IsHome (eq $paginator.PageNumber 1) -}}{{- .Content -}}{{- end -}}
+ {{- range $index, $page :=
 $paginator.Pages -}}<!---->
 
 <!-- avatar -->

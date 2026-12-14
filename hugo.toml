@@ -25,6 +25,8 @@ theme = 'paper'
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.parser.attribute]
+      block = true                  # lets content tag a blockquote {.epigraph}
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
