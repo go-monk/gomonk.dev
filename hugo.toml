@@ -39,6 +39,11 @@ theme = 'paper'
     url = "/collectables/"
     weight = 1
   [[menu.main]]
+    identifier = "tools"
+    name = "Tools"
+    url = "/tools/"
+    weight = 2
+  [[menu.main]]
     identifier = "search"
     name = "Search"
     url = "/search/"
