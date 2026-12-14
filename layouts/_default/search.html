@@ -5,7 +5,7 @@
     <input
       id="search-input"
       type="search"
-      placeholder="Search posts..."
+      placeholder="Search..."
       autocomplete="off"
       class="w-full"
     />
@@ -91,7 +91,7 @@
         p.textContent = snippet(page.content, needle);
 
         li.appendChild(h2);
-        li.appendChild(time);
+        if (page.date) li.appendChild(time);
         li.appendChild(p);
         results.appendChild(li);
       });

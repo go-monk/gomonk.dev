@@ -9,7 +9,6 @@ theme = 'paper'
 
   # header social icons
   github = 'go-monk'                # github.com/YOUR_GITHUB_ID
-  linkedin = 'go-monk'              # linkedin.com/in/YOUR_LINKEDIN_ID
   bluesky = 'go-monk.bsky.social'   # https://bsky.app/profile/YOUR_BLUESKY_ID
 
   favicon = "favicon.png"           # customize the default favicon
@@ -19,8 +18,6 @@ theme = 'paper'
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
-  [caches.getresource]
-    maxAge = '10m'                  # comment counts for the listing; the default never refetches
 
 [markup]
   [markup.highlight]
@@ -34,25 +31,20 @@ theme = 'paper'
 
 [menu]
   [[menu.main]]
-    identifier = "collectables"
-    name = "Collectables"
-    url = "/collectables/"
-    weight = 1
-  [[menu.main]]
     identifier = "tools"
     name = "Tools"
     url = "/tools/"
     weight = 2
   [[menu.main]]
+    identifier = "links"
+    name = "Links"
+    url = "/links/"
+    weight = 3
+  [[menu.main]]
     identifier = "search"
     name = "Search"
     url = "/search/"
-    weight = 5
-  [[menu.main]]
-    identifier = "subscribe"
-    name = "Subscribe"
-    url = "/subscribe/"
-    weight = 10
+    weight = 4
 
 [params.giscus]
   repo = 'go-monk/gomonk.dev'                 # see https://giscus.app for more details

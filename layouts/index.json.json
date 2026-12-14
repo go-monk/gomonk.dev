@@ -1,11 +1,11 @@
-{{- /* every page that lives in a section (posts, collectables); skips search, subscribe */ -}}
-{{- $pages := where site.RegularPages "Section" "ne" "" -}}
+{{- /* every page (posts, links, tools, ...) except search itself */ -}}
+{{- $pages := where site.RegularPages "Layout" "ne" "search" -}}
 {{- $data := slice -}}
 {{- range $pages -}}
 {{- $data = $data | append (dict
   "title" .Title
   "permalink" .Permalink
-  "date" (.Date.Format "2006-01-02")
+  "date" (cond .Date.IsZero "" (.Date.Format "2006-01-02"))
   "summary" (.Summary | plainify | htmlUnescape)
   "content" (.Plain | htmlUnescape)
 ) -}}

@@ -1,8 +1,6 @@
 +++
 date = '2026-09-09T11:23:06+02:00'
 title = 'AWS configuration sources'
-link = true # the code lives in its own repo
-runnable = false # the main func is a sketch with elisions
 +++
 
 The [AWS SDK](https://github.com/aws/aws-sdk-go-v2) for Go takes its configuration, such as the region, from three places: your code, environment variables and files in `~/.aws/`. When they disagree, the code wins over the environment and the environment wins over the files. Here is how to see that for yourself.
@@ -68,9 +66,12 @@ Let's look in more detail at all three configuration sources:
 	// ...
 ```
 
-You can find the full program [here](https://github.com/go-monk/aws-config/tree/main/list-config-sources). Let's run it:
+You can find the full program [here](https://github.com/go-monk/aws-config/tree/main/list-config-sources). Let's build and run it:
 
 ```sh
+$ cd ~/github.com/go-monk/aws-config/list-config-sources
+$ GOOS=linux CGO_ENABLED=0 go build
+$ docker run --rm -it --mount type=bind,source=".",target=/tmp,readonly busybox sh
 # AWS_REGION=eu-central-1 /tmp/list-config-sources 
 SOURCE  TYPE                 REGION
 1       config.LoadOptions   us-east-1
@@ -91,4 +92,3 @@ region=us-east-2
 Play around with the programs, change them and change the `config` file and environment variables. It will help you to understand what's going on.
 
 [^1]: They are called shared because they are used by all local AWS CLIs (like `aws s3 ls`) and SDKs (like the programs above).
-
